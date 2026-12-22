@@ -1,0 +1,2329 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="TFT Set 19" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="theme-color" content="#0f172a" />
+  <title>TFT Set 19</title>
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230b1120'/%3E%3Cpolygon points='50,10 86,30 86,70 50,90 14,70 14,30' fill='%23162036' stroke='%23f59e0b' stroke-width='6'/%3E%3Ctext x='50' y='44' font-family='Arial,sans-serif' font-size='16' font-weight='900' fill='%23e2e8f0' text-anchor='middle'%3ETFT%3C/text%3E%3Ctext x='50' y='71' font-family='Arial,sans-serif' font-size='30' font-weight='900' fill='%23f59e0b' text-anchor='middle'%3E19%3C/text%3E%3C/svg%3E" />
+  <style>
+    :root {
+      --bg-outer: #070b14;
+      --bg-app: #0b1120;
+      --bg-bar: #0f172a;
+      --bg-card: #131c31;
+      --bg-card-hover: #18233d;
+      --bg-chip: #162036;
+      --border: #1e293b;
+      --border-soft: #23304f;
+      --border-chip: #263554;
+      --text: #f1f5f9;
+      --text-dim: #cbd5e1;
+      --text-muted: #94a3b8;
+      --gold: #f59e0b;
+      --gold-dark: #0b1120;
+      --green: #22c55e;
+      --blue: #3b82f6;
+      --purple: #a855f7;
+      --cyan: #06b6d4;
+      --pink: #ec4899;
+      --red: #ef4444;
+      --prism-grad: linear-gradient(135deg, #06b6d4 0%, #a855f7 50%, #f59e0b 100%);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      width: 100%;
+      background: var(--bg-outer);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      font-size: 14px;
+      line-height: 1.4;
+      overflow: hidden;
+    }
+
+    button, input {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    /* 3 satırlı örtüşmez flex-column kabuk */
+    .app {
+      display: flex;
+      flex-direction: column;
+      height: 100dvh;
+      width: 100%;
+      max-width: 460px;
+      margin: 0 auto;
+      background: var(--bg-app);
+      overflow: hidden;
+      border-left: 1px solid var(--border);
+      border-right: 1px solid var(--border);
+      box-shadow: 0 0 40px rgba(0, 0, 0, 0.65);
+    }
+
+    .topbar {
+      flex: 0 0 auto;
+      padding: calc(10px + env(safe-area-inset-top)) 12px 10px;
+      border-bottom: 1px solid var(--border);
+      background: var(--bg-bar);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .brand-title {
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--text);
+      white-space: nowrap;
+    }
+
+    .total-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 24px;
+      height: 22px;
+      padding: 0 7px;
+      border-radius: 999px;
+      background: var(--gold);
+      color: var(--gold-dark);
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .top-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 36px;
+      padding: 0 11px;
+      border-radius: 10px;
+      border: 1px solid var(--border-chip);
+      background: var(--bg-chip);
+      color: var(--text);
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .top-btn:active {
+      transform: scale(0.97);
+    }
+
+    .top-btn-accent {
+      background: rgba(245, 158, 11, 0.14);
+      border-color: rgba(245, 158, 11, 0.45);
+      color: #fcd34d;
+    }
+
+    .top-btn-danger {
+      background: rgba(239, 68, 68, 0.12);
+      border-color: rgba(239, 68, 68, 0.35);
+      color: #fca5a5;
+    }
+
+    .content {
+      flex: 1 1 auto;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      padding: 12px 12px 24px;
+      min-height: 0;
+    }
+
+    .bottom-nav {
+      flex: 0 0 auto;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 4px;
+      border-top: 1px solid var(--border);
+      background: var(--bg-bar);
+      padding: 6px 6px calc(8px + env(safe-area-inset-bottom));
+    }
+
+    .nav-btn {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      min-height: 48px;
+      padding: 5px 4px;
+      border-radius: 12px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .nav-btn.active {
+      color: #fcd34d;
+      background: rgba(245, 158, 11, 0.12);
+      border-color: rgba(245, 158, 11, 0.3);
+    }
+
+    .nav-icon {
+      font-size: 18px;
+      line-height: 1;
+    }
+
+    .nav-badge {
+      position: absolute;
+      top: 4px;
+      right: calc(50% - 22px);
+      min-width: 18px;
+      height: 16px;
+      padding: 0 5px;
+      border-radius: 999px;
+      background: var(--purple);
+      color: #ffffff;
+      font-size: 10px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .tab-panel {
+      display: none;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    /* Yardımcı metin */
+    .helper-text {
+      margin: 0 0 10px;
+      padding: 9px 11px;
+      border-radius: 10px;
+      background: #111a2e;
+      border: 1px solid var(--border-soft);
+      color: var(--text-dim);
+      font-size: 12.5px;
+      line-height: 1.4;
+    }
+
+    /* Segmented control */
+    .seg-bar {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      padding: 4px;
+      border-radius: 12px;
+      background: var(--bg-bar);
+      border: 1px solid var(--border-soft);
+      margin-bottom: 10px;
+    }
+
+    .seg-btn {
+      min-height: 40px;
+      border-radius: 9px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .seg-btn.active {
+      background: var(--bg-chip);
+      border-color: var(--border-chip);
+      color: var(--text);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+    }
+
+    /* Arama kutusu */
+    .search-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+
+    .search-input {
+      width: 100%;
+      min-height: 42px;
+      padding: 0 38px 0 12px;
+      border-radius: 11px;
+      border: 1px solid var(--border-chip);
+      background: var(--bg-bar);
+      color: var(--text);
+      font-size: 14px;
+      outline: none;
+    }
+
+    .search-input::placeholder {
+      color: #64748b;
+    }
+
+    .search-input:focus {
+      border-color: var(--gold);
+    }
+
+    .search-clear {
+      position: absolute;
+      right: 6px;
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 18px;
+      cursor: pointer;
+      display: none;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .search-clear.visible {
+      display: flex;
+    }
+
+    /* Yatay kaydırılabilir filtre çubuğu */
+    .filter-strip {
+      display: flex;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      gap: 6px;
+      padding: 4px 0 8px;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .filter-strip::-webkit-scrollbar {
+      display: none;
+    }
+
+    .chip {
+      flex: 0 0 auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      white-space: nowrap;
+      padding: 7px 12px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 600;
+      background: var(--bg-chip);
+      color: var(--text-dim);
+      border: 1px solid var(--border-chip);
+      cursor: pointer;
+      min-height: 34px;
+    }
+
+    .chip.active {
+      background: var(--gold);
+      color: var(--gold-dark);
+      border-color: var(--gold);
+      font-weight: 800;
+    }
+
+    .chip-prism.active {
+      background: var(--prism-grad);
+      color: #0b1120;
+      border-color: transparent;
+    }
+
+    /* Şampiyon kartları (2 sütunlu ızgara) */
+    .champ-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      padding-top: 4px;
+    }
+
+    .champ-card {
+      --cost-color: #94a3b8;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      padding: 10px;
+      border-radius: 12px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-left: 4px solid var(--cost-color);
+      text-align: left;
+      width: 100%;
+      min-height: 76px;
+      position: relative;
+      cursor: pointer;
+    }
+
+    .champ-card:active {
+      transform: scale(0.98);
+    }
+
+    .champ-card.cost-1 { --cost-color: #94a3b8; }
+    .champ-card.cost-2 { --cost-color: #22c55e; }
+    .champ-card.cost-3 { --cost-color: #3b82f6; }
+    .champ-card.cost-4 { --cost-color: #a855f7; }
+    .champ-card.cost-5 { --cost-color: #f59e0b; }
+    .champ-card.cost-7 {
+      --cost-color: #ec4899;
+      border-left: 4px solid #ec4899;
+      background: linear-gradient(145deg, #161f38 0%, #241935 100%);
+    }
+
+    .champ-card.selected {
+      border-color: var(--gold);
+      border-left-color: var(--gold);
+      background: #1f2940;
+      box-shadow: inset 0 0 0 1px rgba(245, 158, 11, 0.55);
+    }
+
+    .card-top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .cost-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2px 6px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 800;
+      background: rgba(15, 23, 42, 0.85);
+      color: var(--cost-color);
+      border: 1px solid rgba(148, 163, 184, 0.25);
+    }
+
+    .cost-7 .cost-badge {
+      background: var(--prism-grad);
+      color: #0b1120;
+      border-color: transparent;
+    }
+
+    .check-badge {
+      width: 20px;
+      height: 20px;
+      border-radius: 999px;
+      background: var(--gold);
+      color: var(--gold-dark);
+      font-size: 12px;
+      font-weight: 900;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .champ-name {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .trait-line {
+      font-size: 11.5px;
+      font-weight: 500;
+      color: var(--text-muted);
+      line-height: 1.3;
+    }
+
+    .unlock-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      margin-top: 2px;
+      padding: 3px 6px;
+      border-radius: 6px;
+      background: rgba(168, 85, 247, 0.14);
+      border: 1px solid rgba(168, 85, 247, 0.35);
+      color: #e9d5ff;
+      font-size: 10.5px;
+      font-weight: 600;
+      line-height: 1.25;
+    }
+
+    /* Eklenti ve Eşya Kartları */
+    .section-label {
+      margin: 10px 0 6px;
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+    }
+
+    .stack-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding-top: 4px;
+    }
+
+    .aug-card {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      padding: 11px 12px;
+      border-radius: 12px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      text-align: left;
+      width: 100%;
+      cursor: pointer;
+    }
+
+    .aug-card.selected {
+      background: #1f2940;
+      border-color: var(--gold);
+      box-shadow: inset 0 0 0 1px rgba(245, 158, 11, 0.5);
+    }
+
+    .aug-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .aug-name {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .tier-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-size: 10.5px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .tier-silver { background: rgba(148, 163, 184, 0.2); color: #e2e8f0; border: 1px solid #64748b; }
+    .tier-gold { background: rgba(245, 158, 11, 0.2); color: #fde68a; border: 1px solid #f59e0b; }
+    .tier-prism { background: var(--prism-grad); color: #0b1120; }
+    .tier-S { background: rgba(239, 68, 68, 0.2); color: #fca5a5; border: 1px solid #ef4444; }
+    .tier-A { background: rgba(245, 158, 11, 0.2); color: #fcd34d; border: 1px solid #f59e0b; }
+    .tier-B { background: rgba(59, 130, 246, 0.2); color: #93c5fd; border: 1px solid #3b82f6; }
+
+    .aug-desc {
+      font-size: 12px;
+      color: var(--text-dim);
+      line-height: 1.35;
+    }
+
+    .item-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .item-card {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      padding: 10px;
+      border-radius: 12px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      width: 100%;
+    }
+
+    .item-card.selected {
+      background: #1f2940;
+      border-color: var(--gold);
+    }
+
+    .item-head {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      min-width: 0;
+    }
+
+    .item-icon {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background: var(--bg-bar);
+      border: 1px solid var(--border-chip);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      flex-shrink: 0;
+    }
+
+    .item-name {
+      font-size: 12.5px;
+      font-weight: 800;
+      color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .item-sub {
+      font-size: 11px;
+      color: var(--text-muted);
+      line-height: 1.25;
+    }
+
+    .qty-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-top: 2px;
+    }
+
+    .qty-btn {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      border: 1px solid var(--border-chip);
+      background: var(--bg-chip);
+      color: var(--text);
+      font-size: 16px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .qty-val {
+      font-size: 13px;
+      font-weight: 800;
+      color: #fcd34d;
+    }
+
+    /* Komp kartları */
+    .comp-card {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding: 12px;
+      border-radius: 14px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+    }
+
+    .comp-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .comp-title-group {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      min-width: 0;
+    }
+
+    .comp-name {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .comp-style {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .match-score {
+      font-size: 15px;
+      font-weight: 900;
+      color: #fcd34d;
+      white-space: nowrap;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 6px;
+      border-radius: 999px;
+      background: var(--bg-bar);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #3b82f6 0%, #22c55e 60%, #f59e0b 100%);
+    }
+
+    .unit-chip-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+
+    .unit-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 8px;
+      border-radius: 7px;
+      font-size: 11.5px;
+      font-weight: 700;
+      background: #101827;
+      border: 1px solid var(--border-soft);
+      color: var(--text-muted);
+    }
+
+    .unit-pill.owned {
+      background: rgba(34, 197, 94, 0.16);
+      border-color: rgba(34, 197, 94, 0.55);
+      color: #86efac;
+    }
+
+    .comp-meta {
+      font-size: 11.5px;
+      color: var(--text-dim);
+      line-height: 1.4;
+    }
+
+    .btn-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .action-btn {
+      flex: 1 1 auto;
+      min-height: 40px;
+      padding: 0 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border-chip);
+      background: var(--bg-chip);
+      color: var(--text);
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .action-btn.primary {
+      background: var(--gold);
+      color: var(--gold-dark);
+      border-color: var(--gold);
+      font-weight: 800;
+    }
+
+    .comp-detail {
+      display: none;
+      padding: 9px 10px;
+      border-radius: 10px;
+      background: #0f172a;
+      border: 1px solid var(--border-soft);
+      font-size: 12px;
+      color: var(--text-dim);
+      line-height: 1.45;
+    }
+
+    .comp-detail.open {
+      display: block;
+    }
+
+    /* Tahta (4x7 altıgen) */
+    .synergy-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .syn-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 9px;
+      border-radius: 8px;
+      font-size: 11.5px;
+      font-weight: 700;
+      background: #131c31;
+      border: 1px solid #263554;
+      color: var(--text-dim);
+    }
+
+    .syn-chip.tier-bronze { border-color: #b45309; color: #fde68a; background: rgba(180, 83, 9, 0.18); }
+    .syn-chip.tier-silver-s { border-color: #94a3b8; color: #f8fafc; background: rgba(148, 163, 184, 0.18); }
+    .syn-chip.tier-gold-s { border-color: #f59e0b; color: #fef08a; background: rgba(245, 158, 11, 0.22); }
+    .syn-chip.tier-prism-s { border-color: transparent; background: var(--prism-grad); color: #0b1120; }
+
+    .board-shell {
+      padding: 12px 8px;
+      border-radius: 14px;
+      background: #0f172a;
+      border: 1px solid var(--border-soft);
+      margin-bottom: 10px;
+      overflow: hidden;
+    }
+
+    .hex-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      width: 100%;
+    }
+
+    .hex-row {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 3px;
+      width: 94%;
+    }
+
+    .hex-row.odd {
+      margin-left: 6%;
+    }
+
+    .hex-cell {
+      position: relative;
+      aspect-ratio: 0.88 / 1;
+      width: 100%;
+      clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+      background: #1a2640;
+      border: none;
+      padding: 2px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      cursor: pointer;
+      color: var(--text);
+      font-size: 9px;
+      font-weight: 800;
+      line-height: 1.1;
+    }
+
+    .hex-cell.front-row {
+      background: #1c2944;
+    }
+
+    .hex-cell.selected-cell {
+      background: var(--gold);
+      color: var(--gold-dark);
+    }
+
+    .hex-cell.occupied {
+      background: #223354;
+      color: #ffffff;
+    }
+
+    .hex-cell.occ-1 { background: #475569; }
+    .hex-cell.occ-2 { background: #15803d; }
+    .hex-cell.occ-3 { background: #1d4ed8; }
+    .hex-cell.occ-4 { background: #7e22ce; }
+    .hex-cell.occ-5 { background: #b45309; }
+    .hex-cell.occ-7 { background: var(--prism-grad); color: #0b1120; }
+
+    .hex-name {
+      max-width: 100%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      font-size: 8.5px;
+      font-weight: 800;
+      padding: 0 2px;
+    }
+
+    .picker-panel {
+      padding: 10px;
+      border-radius: 12px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      margin-bottom: 10px;
+    }
+
+    .tip-panel {
+      padding: 11px 12px;
+      border-radius: 12px;
+      background: #111a2e;
+      border: 1px solid var(--border-soft);
+      font-size: 12px;
+      color: var(--text-dim);
+      line-height: 1.45;
+    }
+
+    /* Eşya Birleştirici */
+    .combiner-card {
+      padding: 12px;
+      border-radius: 14px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      margin-bottom: 10px;
+    }
+
+    .slot-row {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .combine-slot {
+      min-height: 48px;
+      padding: 6px 10px;
+      border-radius: 10px;
+      border: 1px dashed var(--border-chip);
+      background: var(--bg-bar);
+      color: var(--text-muted);
+      font-size: 12px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      cursor: pointer;
+    }
+
+    .combine-slot.filled {
+      border-style: solid;
+      border-color: var(--gold);
+      color: var(--text);
+      background: #1f2940;
+    }
+
+    .comp-btn-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .comp-pick-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      min-height: 54px;
+      padding: 5px 4px;
+      border-radius: 10px;
+      border: 1px solid var(--border-chip);
+      background: var(--bg-chip);
+      color: var(--text-dim);
+      font-size: 10px;
+      font-weight: 700;
+      text-align: center;
+      cursor: pointer;
+    }
+
+    .comp-pick-btn.active {
+      border-color: var(--gold);
+      background: rgba(245, 158, 11, 0.18);
+      color: #fde68a;
+    }
+
+    .result-box {
+      padding: 12px;
+      border-radius: 12px;
+      background: #0f172a;
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    /* Boş durum */
+    .empty-state {
+      padding: 20px 12px;
+      border-radius: 12px;
+      background: var(--bg-card);
+      border: 1px dashed var(--border-chip);
+      color: var(--text-muted);
+      text-align: center;
+      font-size: 12.5px;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(2, 6, 23, 0.78);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 390px;
+      border-radius: 16px;
+      background: #0f172a;
+      border: 1px solid var(--border-chip);
+      padding: 18px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7);
+    }
+
+    .modal-icon-preview {
+      width: 96px;
+      height: 96px;
+      border-radius: 22px;
+      margin: 0 auto;
+      display: block;
+      border: 1px solid rgba(245, 158, 11, 0.4);
+    }
+
+    .status-badge {
+      align-self: center;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 800;
+      background: rgba(34, 197, 94, 0.16);
+      color: #86efac;
+      border: 1px solid rgba(34, 197, 94, 0.4);
+    }
+
+    .status-badge.browser {
+      background: rgba(245, 158, 11, 0.16);
+      color: #fcd34d;
+      border-color: rgba(245, 158, 11, 0.4);
+    }
+
+    .modal-steps {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 12.5px;
+      color: var(--text-dim);
+      line-height: 1.5;
+    }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 84px;
+      transform: translateX(-50%);
+      padding: 9px 14px;
+      border-radius: 999px;
+      background: #1e293b;
+      border: 1px solid var(--gold);
+      color: #fef08a;
+      font-size: 12.5px;
+      font-weight: 700;
+      z-index: 120;
+      display: none;
+      white-space: nowrap;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+    }
+
+    .toast.show {
+      display: block;
+    }
+  </style>
+  <script>
+    (function () {
+      function generateAppIcon() {
+        try {
+          var c = document.createElement('canvas');
+          c.width = 180;
+          c.height = 180;
+          var ctx = c.getContext('2d');
+          ctx.fillStyle = '#0b1120';
+          ctx.fillRect(0, 0, 180, 180);
+
+          var bgGrad = ctx.createRadialGradient(90, 82, 10, 90, 90, 100);
+          bgGrad.addColorStop(0, '#1e293b');
+          bgGrad.addColorStop(1, '#070b14');
+          ctx.fillStyle = bgGrad;
+          ctx.fillRect(0, 0, 180, 180);
+
+          var hexGrad = ctx.createLinearGradient(25, 20, 155, 160);
+          hexGrad.addColorStop(0, '#06b6d4');
+          hexGrad.addColorStop(0.5, '#a855f7');
+          hexGrad.addColorStop(1, '#f59e0b');
+
+          ctx.beginPath();
+          for (var i = 0; i < 6; i++) {
+            var a = (Math.PI / 3) * i - Math.PI / 2;
+            var x = 90 + 66 * Math.cos(a);
+            var y = 90 + 66 * Math.sin(a);
+            if (i === 0) ctx.moveTo(x, y);
+            else ctx.lineTo(x, y);
+          }
+          ctx.closePath();
+          ctx.fillStyle = '#131c31';
+          ctx.fill();
+          ctx.lineWidth = 8;
+          ctx.strokeStyle = hexGrad;
+          ctx.stroke();
+
+          ctx.fillStyle = '#e2e8f0';
+          ctx.font = '800 22px -apple-system, BlinkMacSystemFont, sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillText('TFT', 90, 74);
+
+          ctx.fillStyle = '#f59e0b';
+          ctx.font = '900 56px -apple-system, BlinkMacSystemFont, sans-serif';
+          ctx.fillText('19', 90, 126);
+
+          window.__TFT_ICON_URL__ = c.toDataURL('image/png');
+        } catch (e) {
+          window.__TFT_ICON_URL__ = '';
+        }
+      }
+      generateAppIcon();
+    })();
+  </script>
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-title">TFT Set 19</span>
+        <span class="total-badge" id="totalCount">0</span>
+      </div>
+      <div class="topbar-actions">
+        <button type="button" class="top-btn top-btn-accent" id="btnAppModal">Uygulama</button>
+        <button type="button" class="top-btn top-btn-danger" id="btnResetAll">Temizle</button>
+      </div>
+    </header>
+
+    <main class="content" id="mainContent">
+      <!-- SEKME 1: SEÇ -->
+      <section class="tab-panel active" id="panel-select">
+        <p class="helper-text">Elindeki şampiyon, eklenti veya eşyalara dokun.</p>
+
+        <div class="seg-bar" role="tablist">
+          <button type="button" class="seg-btn active" data-subtab="champs">Şampiyonlar</button>
+          <button type="button" class="seg-btn" data-subtab="augs">Eklentiler</button>
+          <button type="button" class="seg-btn" data-subtab="items">Eşyalar</button>
+        </div>
+
+        <div class="search-wrap">
+          <input type="text" class="search-input" id="selectSearch" placeholder="Ara..." autocomplete="off" />
+          <button type="button" class="search-clear" id="selectSearchClear" aria-label="Aramayı temizle">×</button>
+        </div>
+
+        <div id="subpanel-champs">
+          <div class="filter-strip" id="costStrip"></div>
+          <div class="filter-strip" id="traitStrip"></div>
+          <div class="champ-grid" id="champGrid"></div>
+        </div>
+
+        <div id="subpanel-augs" style="display:none;">
+          <div class="filter-strip" id="augTierStrip"></div>
+          <div class="stack-list" id="augList"></div>
+        </div>
+
+        <div id="subpanel-items" style="display:none;">
+          <div class="section-label">Temel Bileşenler (8)</div>
+          <div class="item-grid" id="invCompGrid"></div>
+          <div class="section-label">Tamamlanmış Eşyalar (36)</div>
+          <div class="item-grid" id="invItemGrid"></div>
+        </div>
+      </section>
+
+      <!-- SEKME 2: KOMPLAR -->
+      <section class="tab-panel" id="panel-comps">
+        <div class="filter-strip" id="compFilterStrip"></div>
+        <div class="stack-list" id="compList"></div>
+      </section>
+
+      <!-- SEKME 3: TAHTA -->
+      <section class="tab-panel" id="panel-board">
+        <div class="synergy-strip" id="synergyStrip"></div>
+        <div class="board-shell">
+          <div class="hex-grid" id="hexGrid"></div>
+        </div>
+        <div class="btn-row" style="margin-bottom:10px;">
+          <button type="button" class="action-btn" id="btnAutoPlace">Seçilileri Diz</button>
+          <button type="button" class="action-btn primary" id="btnLoadBestComp">En İyi Kompu Yükle</button>
+          <button type="button" class="action-btn" id="btnClearBoard">Tahtayı Temizle</button>
+        </div>
+        <div class="picker-panel">
+          <div class="section-label" style="margin-top:0;">Tahtaya Koymak İçin Seç</div>
+          <div class="filter-strip" id="boardPickerStrip"></div>
+        </div>
+        <div class="tip-panel" id="boardTips"></div>
+      </section>
+
+      <!-- SEKME 4: EŞYA -->
+      <section class="tab-panel" id="panel-items">
+        <div class="combiner-card">
+          <div class="section-label" style="margin-top:0;">2 Bileşen Birleştirici</div>
+          <div class="slot-row">
+            <div class="combine-slot" id="slotA">Bileşen 1</div>
+            <span style="font-weight:900;color:#f59e0b;font-size:18px;">+</span>
+            <div class="combine-slot" id="slotB">Bileşen 2</div>
+          </div>
+          <div class="comp-btn-grid" id="combinerButtons"></div>
+          <div class="result-box" id="combinerResult">
+            <span style="font-size:12.5px;color:#94a3b8;">Oluşan eşyayı görmek için yukarıdan 2 bileşene dokun.</span>
+          </div>
+        </div>
+
+        <div class="search-wrap">
+          <input type="text" class="search-input" id="recipeSearch" placeholder="36 tarif içinde ara..." autocomplete="off" />
+          <button type="button" class="search-clear" id="recipeSearchClear" aria-label="Aramayı temizle">×</button>
+        </div>
+        <div class="item-grid" id="recipeGrid"></div>
+      </section>
+    </main>
+
+    <nav class="bottom-nav" aria-label="Ana menü">
+      <button type="button" class="nav-btn active" data-tab="select">
+        <span class="nav-icon">+</span>
+        <span>Seç</span>
+      </button>
+      <button type="button" class="nav-btn" data-tab="comps">
+        <span class="nav-icon">🏆</span>
+        <span class="nav-badge">15</span>
+        <span>Komplar</span>
+      </button>
+      <button type="button" class="nav-btn" data-tab="board">
+        <span class="nav-icon">⬡</span>
+        <span>Tahta</span>
+      </button>
+      <button type="button" class="nav-btn" data-tab="items">
+        <span class="nav-icon">⚔</span>
+        <span>Eşya</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Uygulama / Ana Ekran Modalı -->
+  <div class="modal-backdrop" id="appModal">
+    <div class="modal-card">
+      <img class="modal-icon-preview" id="modalIconImg" alt="TFT Set 19 Simge" />
+      <div class="status-badge" id="standaloneStatus">Safari tarayıcıda</div>
+      <ol class="modal-steps">
+        <li>Önce aşağıdaki düğmeyle <strong>apple-touch-icon.png</strong> dosyasını indirip Netlify klasöründe <code>index.html</code> yanına koy.</li>
+        <li>iPhone'da <strong>Safari</strong> ile siteni aç ve <strong>Paylaş</strong> düğmesine bas.</li>
+        <li><strong>Ana Ekrana Ekle</strong> seçip <strong>Web Uygulaması Olarak Aç</strong> ayarını açık bırak.</li>
+      </ol>
+      <div class="btn-row">
+        <button type="button" class="action-btn primary" id="btnDownloadIcon">Simgeyi İndir (.png)</button>
+        <button type="button" class="action-btn" id="btnCloseModal">Kapat</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      function escapeHtml(str) {
+        return String(str == null ? '' : str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      /* Güvenli LocalStorage + bellek yedeği */
+      var memStore = {};
+      var STORAGE_KEY = 'tft_set19_mobil_v3';
+
+      function loadState() {
+        var fallback = {
+          champs: [],
+          augs: [],
+          compsInv: {},
+          itemsInv: {},
+          board: {},
+          activeTab: 'select',
+          activeSub: 'champs'
+        };
+        try {
+          var raw = window.localStorage.getItem(STORAGE_KEY);
+          if (!raw) return fallback;
+          var parsed = JSON.parse(raw);
+          return Object.assign(fallback, parsed);
+        } catch (e) {
+          return memStore[STORAGE_KEY] || fallback;
+        }
+      }
+
+      function saveState() {
+        try {
+          window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (e) {
+          memStore[STORAGE_KEY] = JSON.parse(JSON.stringify(state));
+        }
+      }
+
+      /* 94 ŞAMPİYON (32 unlock koşullu, 1g-7g tam kadro) */
+      var CHAMPIONS = [
+        // 1g (16)
+        { n: 'Elise', c: 1, t: ['Ionic Spark', 'Frontman'], r: 'front', u: '' },
+        { n: 'Gnar', c: 1, t: ['Pentakill', 'Atış Ustası'], r: 'back', u: '' },
+        { n: 'Katarina', c: 1, t: ['Klasik', 'Biçici'], r: 'front', u: '' },
+        { n: 'Kayn', c: 1, t: ['Heartsteel', 'Biçici'], r: 'front', u: '' },
+        { n: 'Kennen', c: 1, t: ['True Damage', 'Koruma'], r: 'front', u: '' },
+        { n: 'Lillia', c: 1, t: ['K/DA', 'Koruma'], r: 'front', u: '' },
+        { n: 'Annie', c: 1, t: ['Hiperpop', 'Büyücü'], r: 'back', u: '' },
+        { n: 'Corki', c: 1, t: ['Caz', 'Nişancı'], r: 'back', u: '' },
+        { n: 'Evelynn', c: 1, t: ['K/DA', 'Biçici'], r: 'front', u: '' },
+        { n: 'Jinx', c: 1, t: ['Ionic Spark', 'Nişancı'], r: 'back', u: '' },
+        { n: 'KogMaw', c: 1, t: ['Plaj Pop', 'Atış Ustası'], r: 'back', u: '' },
+        { n: 'Nami', c: 1, t: ['Plaj Pop', 'Büyücü'], r: 'back', u: '' },
+        { n: 'Olaf', c: 1, t: ['Pentakill', 'Savaşçı'], r: 'front', u: '' },
+        { n: 'Taric', c: 1, t: ['Rock', 'Muhafız'], r: 'front', u: '' },
+        { n: 'Vi', c: 1, t: ['True Damage', 'Muhafız'], r: 'front', u: '' },
+        { n: 'Yasuo', c: 1, t: ['True Damage', 'Savaşçı'], r: 'front', u: 'True Damage 2 aktifken 1 kazan' },
+        // 2g (18)
+        { n: 'Aphelios', c: 2, t: ['Heartsteel', 'Atış Ustası'], r: 'back', u: '' },
+        { n: 'Bard', c: 2, t: ['Caz', 'Büyücü'], r: 'back', u: '' },
+        { n: 'Garen', c: 2, t: ['Klasik', 'Muhafız'], r: 'front', u: '' },
+        { n: 'Gragas', c: 2, t: ['Rock', 'Koruma'], r: 'front', u: '' },
+        { n: 'KaiSa', c: 2, t: ['K/DA', 'Atış Ustası'], r: 'back', u: '' },
+        { n: 'Kassadin', c: 2, t: ['Ionic Spark', 'Savaşçı'], r: 'front', u: '' },
+        { n: 'Kled', c: 2, t: ['Pentakill', 'Savaşçı'], r: 'front', u: 'Pentakill ile 30 altın harca' },
+        { n: 'Lulu', c: 2, t: ['Hiperpop', 'Büyücü'], r: 'back', u: '' },
+        { n: 'Pantheon', c: 2, t: ['Rock', 'Muhafız'], r: 'front', u: '' },
+        { n: 'Samira', c: 2, t: ['Klasik', 'Nişancı'], r: 'back', u: '' },
+        { n: 'Senna', c: 2, t: ['True Damage', 'Atış Ustası'], r: 'back', u: '' },
+        { n: 'Seraphine', c: 2, t: ['K/DA', 'Büyücü'], r: 'back', u: '' },
+        { n: 'Twitch', c: 2, t: ['Pentakill', 'Nişancı'], r: 'back', u: '' },
+        { n: 'Yone', c: 2, t: ['Heartsteel', 'Savaşçı'], r: 'front', u: '' },
+        { n: 'Ziggs', c: 2, t: ['Hiperpop', 'Atış Ustası'], r: 'back', u: 'Aşama 2 içinde 3 yenileme' },
+        { n: 'Zoe', c: 2, t: ['Plaj Pop', 'Büyücü'], r: 'back', u: '' },
+        { n: 'Braum', c: 2, t: ['Dokunağmeler', 'Koruma'], r: 'front', u: '2 farklı Koruma ile 2 savun' },
+        { n: 'Ekko', c: 2, t: ['True Damage', 'Biçici'], r: 'front', u: '' },
+        // 3g (18)
+        { n: 'Amumu', c: 3, t: ['Dokunağmeler', 'Muhafız'], r: 'front', u: '' },
+        { n: 'Camille', c: 3, t: ['Klasik', 'Savaşçı'], r: 'front', u: '' },
+        { n: 'Diana', c: 3, t: ['Ionic Spark', 'Biçici'], r: 'front', u: '3 Ionic Spark ile 15 skor' },
+        { n: 'Ezreal', c: 3, t: ['Heartsteel', 'Nişancı'], r: 'back', u: '' },
+        { n: 'Galio', c: 3, t: ['Klasik', 'Koruma'], r: 'front', u: '2 yıldız tanka 2 eşya ver' },
+        { n: 'Kayle', c: 3, t: ['Pentakill', 'Atış Ustası'], r: 'back', u: '' },
+        { n: 'KSante', c: 3, t: ['Heartsteel', 'Muhafız'], r: 'front', u: '' },
+        { n: 'Lux', c: 3, t: ['Plaj Pop', 'Büyücü'], r: 'back', u: '' },
+        { n: 'Mordekaiser', c: 3, t: ['Pentakill', 'Koruma'], r: 'front', u: '' },
+        { n: 'Neeko', c: 3, t: ['K/DA', 'Koruma'], r: 'front', u: '' },
+        { n: 'Riven', c: 3, t: ['Rock', 'Savaşçı'], r: 'front', u: 'Bir çatışmada 600 kalkan al' },
+        { n: 'Sett', c: 3, t: ['Heartsteel', 'Frontman'], r: 'front', u: '' },
+        { n: 'Sivir', c: 3, t: ['Plaj Pop', 'Nişancı'], r: 'back', u: 'Aşama 3 sonunda 40 altın' },
+        { n: 'Swain', c: 3, t: ['Rock', 'Frontman'], r: 'front', u: '' },
+        { n: 'Syndra', c: 3, t: ['K/DA', 'Büyücü'], r: 'back', u: '2 Büyücüye 3 eşya tak' },
+        { n: 'Vex', c: 3, t: ['Dokunağmeler', 'Büyücü'], r: 'back', u: '' },
+        { n: 'Viktor', c: 3, t: ['Ionic Spark', 'Büyücü'], r: 'back', u: '' },
+        { n: 'XinZhao', c: 3, t: ['Gufeng', 'Savaşçı'], r: 'front', u: 'Gufeng 2 aktif et' },
+        // 4g (20)
+        { n: 'Ahri', c: 4, t: ['K/DA', 'Büyücü'], r: 'back', u: '' },
+        { n: 'Akali', c: 4, t: ['K/DA', 'Biçici'], r: 'front', u: '12 K/DA yıldızı topla' },
+        { n: 'Alistar', c: 4, t: ['Dokunağmeler', 'Muhafız'], r: 'front', u: '' },
+        { n: 'Ashe', c: 4, t: ['Plaj Pop', 'Atış Ustası'], r: 'back', u: 'Plaj Pop taşıyıcıya 2 AD eşya' },
+        { n: 'Caitlyn', c: 4, t: ['Caz', 'Nişancı'], r: 'back', u: '' },
+        { n: 'Draven', c: 4, t: ['Klasik', 'Atış Ustası'], r: 'back', u: '3 seri galibiyet al' },
+        { n: 'Fiora', c: 4, t: ['Klasik', 'Savaşçı'], r: 'front', u: '' },
+        { n: 'Hecarim', c: 4, t: ['Rock', 'Frontman'], r: 'front', u: 'Rock 3 ile 2 çatışma kazan' },
+        { n: 'Irelia', c: 4, t: ['Gufeng', 'Savaşçı'], r: 'front', u: '' },
+        { n: 'Jhin', c: 4, t: ['Caz', 'Nişancı'], r: 'back', u: '' },
+        { n: 'Karthus', c: 4, t: ['Pentakill', 'Büyücü'], r: 'back', u: 'Pentakill 4 aktif et' },
+        { n: 'Leona', c: 4, t: ['Plaj Pop', 'Koruma'], r: 'front', u: '' },
+        { n: 'Miss Fortune', c: 4, t: ['Caz', 'Atış Ustası'], r: 'back', u: '' },
+        { n: 'Poppy', c: 4, t: ['Hiperpop', 'Muhafız'], r: 'front', u: '2 yıldız Hiperpop ile savun' },
+        { n: 'Rell', c: 4, t: ['Ionic Spark', 'Koruma'], r: 'front', u: '' },
+        { n: 'Shen', c: 4, t: ['Gufeng', 'Muhafız'], r: 'front', u: 'Ön hatta 4 tank yerleştir' },
+        { n: 'Thresh', c: 4, t: ['Dokunağmeler', 'Frontman'], r: 'front', u: '' },
+        { n: 'Vayne', c: 4, t: ['Heartsteel', 'Nişancı'], r: 'back', u: '3 tam eşyalı 1 nişancı' },
+        { n: 'Wukong', c: 4, t: ['Gufeng', 'Frontman'], r: 'front', u: '' },
+        { n: 'Zac', c: 4, t: ['Hiperpop', 'Koruma'], r: 'front', u: '' },
+        // 5g (16)
+        { n: 'Aatrox', c: 5, t: ['Pentakill', 'Savaşçı'], r: 'front', u: 'Seviye 8 ve 4 Pentakill' },
+        { n: 'Aurora', c: 5, t: ['Ionic Spark', 'Efsane'], r: 'back', u: '2 Ionic Spark 3 yıldız' },
+        { n: 'Azir', c: 5, t: ['Gufeng', 'Efsane'], r: 'back', u: 'Aşama 4 içinde 50 altın tut' },
+        { n: 'Blitzcrank', c: 5, t: ['Hiperpop', 'Muhafız'], r: 'front', u: '' },
+        { n: 'Illaoi', c: 5, t: ['Dokunağmeler', 'Frontman'], r: 'front', u: '' },
+        { n: 'Lucian', c: 5, t: ['Caz', 'Nişancı'], r: 'back', u: '4 farklı sınıf aktif et' },
+        { n: 'Malzahar', c: 5, t: ['Ionic Spark', 'Büyücü'], r: 'back', u: 'Büyücü hasarı 20.000 geç' },
+        { n: 'Nilah', c: 5, t: ['Plaj Pop', 'Biçici'], r: 'front', u: 'Plaj Pop 4 ile 2 zafer' },
+        { n: 'Qiyana', c: 5, t: ['True Damage', 'Biçici'], r: 'front', u: 'True Damage 3 eşya kopyala' },
+        { n: 'Sona', c: 5, t: ['Hiperpop', 'Efsane'], r: 'back', u: '3 eklenti seçmiş ol' },
+        { n: 'Soraka', c: 5, t: ['Klasik', 'Büyücü'], r: 'back', u: 'Takım 4000 can iyileştirsin' },
+        { n: 'Sylas', c: 5, t: ['Rock', 'Biçici'], r: 'front', u: 'Seviye 8 + 3 Rock' },
+        { n: 'Twisted Fate', c: 5, t: ['Caz', 'Büyücü'], r: 'back', u: '' },
+        { n: 'Xayah', c: 5, t: ['Gufeng', 'Atış Ustası'], r: 'back', u: 'Gufeng 3 aktif et' },
+        { n: 'Yorick', c: 5, t: ['Pentakill', 'Muhafız'], r: 'front', u: '30 birim mağlup et' },
+        { n: 'Zeri', c: 5, t: ['True Damage', 'Nişancı'], r: 'back', u: 'True Damage ile 15.000 hasar' },
+        // 7g (6)
+        { n: 'Baron Nashor', c: 7, t: ['Dokunağmeler', 'Efsane'], r: 'front', u: 'Dokunağmeler 4 + 60.000 hasar' },
+        { n: 'Kral Viego', c: 7, t: ['Pentakill', 'Efsane'], r: 'front', u: 'Pentakill 6 aç' },
+        { n: 'Mel', c: 7, t: ['Klasik', 'Efsane'], r: 'back', u: 'Seviye 9a ulaş' },
+        { n: 'Rakan', c: 7, t: ['Plaj Pop', 'Efsane'], r: 'front', u: 'Xayah ile 2 zafer al' },
+        { n: 'Smeech', c: 7, t: ['Caz', 'Efsane'], r: 'front', u: '9 farklı özellik aktif et' },
+        { n: 'Smolder', c: 7, t: ['Hiperpop', 'Efsane'], r: 'back', u: 'Hiperpop 5 + 1 görev bitir' }
+      ];
+
+      var TRAIT_THRESHOLDS = {
+        'Pentakill': [2, 4, 6],
+        'K/DA': [2, 4, 6],
+        'Klasik': [2, 4, 6],
+        'Plaj Pop': [2, 4, 6],
+        'Ionic Spark': [2, 4, 6],
+        'True Damage': [2, 4, 6],
+        'Heartsteel': [2, 4, 6],
+        'Rock': [2, 4, 6],
+        'Caz': [2, 3, 4],
+        'Hiperpop': [2, 3, 5],
+        'Dokunağmeler': [2, 4],
+        'Gufeng': [2, 3, 4],
+        'Frontman': [2, 4],
+        'Atış Ustası': [2, 4],
+        'Biçici': [2, 4],
+        'Koruma': [2, 4],
+        'Savaşçı': [2, 4],
+        'Büyücü': [2, 4],
+        'Muhafız': [2, 4],
+        'Nişancı': [2, 4],
+        'Efsane': [1, 2]
+      };
+
+      /* 24 EKLENTİ */
+      var AUGMENTS = [
+        { n: 'Gümüş Bilet', t: 'Gümüş', d: 'Ücretsiz yenileme kazanma şansı verir.', tags: ['Reroll'] },
+        { n: 'Bileşen Büfesi', t: 'Gümüş', d: 'Rastgele 1 temel bileşen ve 2 altın verir.', tags: ['Fast 8', 'Standart'] },
+        { n: 'İlk Yardım', t: 'Gümüş', d: 'Takım iyileşme ve kalkan gücünü artırır.', tags: ['Standart', 'Pentakill'] },
+        { n: 'Demir Kalkan', t: 'Gümüş', d: 'İlk 2 sıradaki birimler kalkan kazanır.', tags: ['Koruma', 'Muhafız'] },
+        { n: 'Hafif Ekonomi', t: 'Gümüş', d: 'Aşama geçişlerinde 4 ekstra altın sağlar.', tags: ['Fast 8', 'Fast 9'] },
+        { n: 'Keskin Nişan', t: 'Gümüş', d: 'Uzak menzilli birimler %12 saldırı hızı kazanır.', tags: ['Nişancı', 'Atış Ustası'] },
+        { n: 'K/DA Yıldız Gücü', t: 'Altın', d: 'K/DA birimleri ek yetenek gücü ve can kazanır.', tags: ['K/DA'] },
+        { n: 'Pentakill Ritmi', t: 'Altın', d: 'Pentakill birimleri her skorda iyileşir.', tags: ['Pentakill'] },
+        { n: 'Caz Doğaçlaması', t: 'Altın', d: 'Her aktif özellik başına can ve hasar artışı.', tags: ['Caz', 'Fast 9'] },
+        { n: 'True Damage Parıltısı', t: 'Altın', d: 'True Damage bonus eşya etkilerini güçlendirir.', tags: ['True Damage'] },
+        { n: 'Heartsteel Kasa', t: 'Altın', d: 'Kazanılan ve kaybedilen turlarda ek altın biriktirir.', tags: ['Heartsteel', 'Fast 9'] },
+        { n: 'Ionic Patlama', t: 'Altın', d: 'Ionic Spark birimleri büyü direnci kırar.', tags: ['Ionic Spark'] },
+        { n: 'Plaj Dalgası', t: 'Altın', d: 'Plaj Pop birimleri her 5 saniyede hızlanır.', tags: ['Plaj Pop'] },
+        { n: 'Pandora Yedekleri', t: 'Altın', d: 'Yedekteki birimleri rastgele dönüştürür (3★ için ideal).', tags: ['Reroll'] },
+        { n: 'Savaş Dersleri', t: 'Altın', d: 'Ön saf birimleri çatışma boyunca direnç kazanır.', tags: ['Frontman', 'Muhafız'] },
+        { n: 'İkinci Nefes', t: 'Altın', d: '10 saniye sonra tüm takım eksik can yeniler.', tags: ['Standart', 'Fast 8'] },
+        { n: 'Altın Yağmuru', t: 'Prizmatik', d: 'Yüksek altın ve XP patlamasıyla Fast 9 açar.', tags: ['Fast 9'] },
+        { n: 'Prizmatik Görev: Turne', t: 'Prizmatik', d: 'Görev tamamlandığında 5g/7g Efsane birimi açar.', tags: ['Fast 9', 'Efsane'] },
+        { n: 'Çifte Eşya', t: 'Prizmatik', d: '2 rastgele tamamlanmış eşya ve yeniden dövücü verir.', tags: ['Fast 8', 'Standart'] },
+        { n: 'Işıltılı Kılıç', t: 'Prizmatik', d: '1 Işıltılı AD eşyası ve kritik şansı verir.', tags: ['Nişancı', 'Atış Ustası'] },
+        { n: 'Hiper Yenileme+', t: 'Prizmatik', d: 'Her tur ücretsiz dükkân yenileme verir.', tags: ['Reroll'] },
+        { n: 'Yüksek Tempo', t: 'Prizmatik', d: 'Seviye atlamak 1 altın daha ucuza gelir.', tags: ['Fast 8', 'Fast 9'] },
+        { n: 'İmparatorun Tacı', t: 'Prizmatik', d: 'Takım kapasitesini +1 artırır.', tags: ['Fast 9', 'Caz'] },
+        { n: 'Karanlık Antlaşma', t: 'Prizmatik', d: 'Can karşılığında hızlı XP ve altın sağlar.', tags: ['Fast 8'] }
+      ];
+
+      /* 8 BİLEŞEN */
+      var COMPONENTS = [
+        { id: 'bf', n: 'B.F. Kılıcı', s: 'Kılıç', i: '🗡️' },
+        { id: 'bow', n: 'Nişancı Yayı', s: 'Yay', i: '🏹' },
+        { id: 'rod', n: 'Aşırı Büyük Sopa', s: 'Sopa', i: '🪄' },
+        { id: 'tear', n: 'Tanrıça Gözyaşı', s: 'Gözyaşı', i: '💧' },
+        { id: 'vest', n: 'Zincir Yelek', s: 'Yelek', i: '🛡️' },
+        { id: 'cloak', n: 'Negatron Pelerini', s: 'Pelerin', i: '🧥' },
+        { id: 'belt', n: 'Dev Kemeri', s: 'Kemer', i: '🎗️' },
+        { id: 'glove', n: 'Antrenman Eldiveni', s: 'Eldiven', i: '🥊' }
+      ];
+
+      /* 36 EŞYA TARİFİ */
+      var ITEMS = [
+        { id: 'ie', n: 'Ebedi Kılıç', i: '⚔️', r: ['bf', 'glove'], d: 'AD yetenekleri kritik vurur.', w: 'Jhin, Draven, Ashe' },
+        { id: 'db', n: 'Ölüm Kılıcı', i: '🔪', r: ['bf', 'bf'], d: 'Yüksek saf saldırı gücü.', w: 'Jhin, Samira, Xayah' },
+        { id: 'gs', n: 'Dev Katili', i: '🎯', r: ['bf', 'bow'], d: 'Tanklara karşı yüksek ek hasar.', w: 'Kayle, Aphelios, Vayne' },
+        { id: 'bt', n: 'Kanasusamış', i: '🩸', r: ['bf', 'cloak'], d: 'Can çalma ve düşük canda kalkan.', w: 'Mordekaiser, Yone, Fiora' },
+        { id: 'eon', n: 'Gecenin Kıyısı', i: '🌙', r: ['bf', 'vest'], d: 'Düşük canda gizlenme sağlar.', w: 'Akali, Qiyana, Kayn' },
+        { id: 'shojin', n: 'Shojin Mızrağı', i: '🔱', r: ['bf', 'tear'], d: 'Saldırılarda ekstra mana kazandırır.', w: 'Ezreal, Syndra, Azir' },
+        { id: 'sterak', n: 'Sterak Güvencesi', i: '💪', r: ['bf', 'belt'], d: 'Can azalınca dev kalkan ve AD.', w: 'Aatrox, Olaf, Riven' },
+        { id: 'gb', n: 'Hextech Silahkılıç', i: '🔫', r: ['bf', 'rod'], d: 'Hasar verdikçe dostları iyileştirir.', w: 'Karthus, Ahri, Mordekaiser' },
+        { id: 'rb', n: 'Kırmızı Güçlendirme', i: '🔥', r: ['bow', 'bow'], d: 'Saldırı hızı ve yakma uygular.', w: 'Zeri, Lucian, Sivir' },
+        { id: 'guinsoo', n: 'Guinsoo Hiddeti', i: '⚡', r: ['bow', 'rod'], d: 'Biriken sınırsız saldırı hızı.', w: 'Kayle, Ashe, Aphelios' },
+        { id: 'shiv', n: 'Statikk Hançeri', i: '✨', r: ['bow', 'tear'], d: 'Zincirleme yıldırım ve direnç kırma.', w: 'Twisted Fate, Ziggs' },
+        { id: 'titan', n: 'Titanın Azmi', i: '🗿', r: ['bow', 'vest'], d: 'Hasar aldıkça zırh ve güç birikir.', w: 'Yone, Diana, Sylas' },
+        { id: 'runaan', n: 'Runaan Kasırgası', i: '🌪️', r: ['bow', 'cloak'], d: 'İkincil hedefe ek ok atar.', w: 'Vayne, Draven, Xayah' },
+        { id: 'nashor', n: 'Nashor Dişi', i: '🦷', r: ['bow', 'belt'], d: 'Yetenek sonrası saldırı hızı artışı.', w: 'Ahri, Malzahar, Azir' },
+        { id: 'lw', n: 'Son Fısıltı', i: '💥', r: ['bow', 'glove'], d: 'Zırh parçalama ve kritik.', w: 'Jhin, Miss Fortune, Caitlyn' },
+        { id: 'dc', n: 'Rabadon Şapkası', i: '🎩', r: ['rod', 'rod'], d: 'Çok yüksek yetenek gücü.', w: 'Karthus, Ahri, Lux' },
+        { id: 'aa', n: 'Başmelek Asası', i: '🦯', r: ['rod', 'tear'], d: 'Savaş uzadıkça AP biriktirir.', w: 'Soraka, Viktor, Vex' },
+        { id: 'cg', n: 'Kraliyet Tacı', i: '👑', r: ['rod', 'vest'], d: 'Başlangıç kalkanı ve AP.', w: 'Leona, Swain, Neeko' },
+        { id: 'spark', n: 'İyon Kıvılcımı', i: '🌩️', r: ['rod', 'cloak'], d: 'Yakındaki büyü direncini kırar.', w: 'Mordekaiser, Ekko, Elise' },
+        { id: 'morello', n: 'Morellonomicon', i: '📕', r: ['rod', 'belt'], d: 'Yeteneklerle yakma ve yara.', w: 'Seraphine, Syndra, Sona' },
+        { id: 'jg', n: 'Mücevherli Eldiven', i: '💎', r: ['rod', 'glove'], d: 'Büyülerin kritik vurmasını sağlar.', w: 'Ahri, Karthus, Mel' },
+        { id: 'bb', n: 'Mavi Güçlendirme', i: '🔵', r: ['tear', 'tear'], d: 'Hızlı ilk yetenek ve skor bonusu.', w: 'Ezreal, Ahri, Mel' },
+        { id: 'vow', n: 'Koruyucu Yemini', i: '📿', r: ['tear', 'vest'], d: 'Erken mana ve tank kalkanı.', w: 'Thresh, Braum, Galio' },
+        { id: 'helm', n: 'Uyum Miğferi', i: '🪖', r: ['tear', 'cloak'], d: 'Ön/arka sıraya göre stat verir.', w: 'Swain, Rell, Bard' },
+        { id: 'redemp', n: 'Kefaret', i: '💚', r: ['tear', 'belt'], d: 'Alan iyileştirme ve direnç.', w: 'Amumu, Leona, Taric' },
+        { id: 'hoj', n: 'Adalet Eli', i: '🤲', r: ['tear', 'glove'], d: 'Esnek hasar ve can çalma.', w: 'Akali, Qiyana, Katarina' },
+        { id: 'bramble', n: 'Dikenli Yelek', i: '🦔', r: ['vest', 'vest'], d: 'Yüksek zırh ve kritik direnci.', w: 'Braum, Alistar, Poppy' },
+        { id: 'gargoyle', n: 'Gargoyl Taşzırhı', i: '🪨', r: ['vest', 'cloak'], d: 'Hedef alan rakip başına direnç.', w: 'Mordekaiser, Thresh, Zac' },
+        { id: 'sunfire', n: 'Günışığı Pelerini', i: '☀️', r: ['vest', 'belt'], d: 'Yakındaki rakipleri yakar.', w: 'Garen, Kennen, Lillia' },
+        { id: 'stead', n: 'Kararlı Yürek', i: '❤️', r: ['vest', 'glove'], d: 'Tank hasar azaltma.', w: 'Wukong, Yorick, KSante' },
+        { id: 'dclaw', n: 'Ejder Pençesi', i: '🐉', r: ['cloak', 'cloak'], d: 'Yüksek büyü direnci ve yenilenme.', w: 'Leona, Shen, Baron Nashor' },
+        { id: 'evenshr', n: 'Denge Örtüsü', i: '🌀', r: ['cloak', 'belt'], d: 'Yakındaki zırhları parçalar.', w: 'Thresh, Illaoi, Gragas' },
+        { id: 'qss', n: 'Cıva', i: ' mercur', r: ['cloak', 'glove'], d: 'Kitle kontrol bağışıklığı.', w: 'Yasuo, Yone, Fiora' },
+        { id: 'warmog', n: 'Warmog Zırhı', i: '🛡️', r: ['belt', 'belt'], d: 'Devasa azami can.', w: 'Zac, Yorick, Baron Nashor' },
+        { id: 'gb2', n: 'Hücum Gürzü', i: '🔨', r: ['belt', 'glove'], d: 'Kalkanlara karşı ek hasar.', w: 'Jinx, Samira, Draven' },
+        { id: 'tg', n: 'Hırsız Eldiveni', i: '🎲', r: ['glove', 'glove'], d: 'Her tur 2 rastgele eşya verir.', w: 'İkinci taşıyıcı / Esnek' }
+      ].map(function (it) {
+        if (it.id === 'qss') it.i = '⚗️';
+        return it;
+      });
+
+      var COMP_MAP = {};
+      COMPONENTS.forEach(function (c) { COMP_MAP[c.id] = c; });
+      var CHAMP_MAP = {};
+      CHAMPIONS.forEach(function (c) { CHAMP_MAP[c.n] = c; });
+      var ITEM_MAP = {};
+      var RECIPE_MAP = {};
+      ITEMS.forEach(function (it) {
+        ITEM_MAP[it.id] = it;
+        RECIPE_MAP[it.r.slice().sort().join('|')] = it;
+      });
+
+      /* 15 META KOMP */
+      var COMPS = [
+        {
+          id: 'c1', name: 'Pentakill Kral Viego', tier: 'S', style: 'Fast 9',
+          units: ['Kral Viego', 'Mordekaiser', 'Aatrox', 'Yorick', 'Karthus', 'Kayle', 'Olaf', 'Gnar'],
+          items: 'Viego (BT, Titan, JG) • Karthus (Shojin, JG, Rabadon)',
+          augs: ['Pentakill Ritmi', 'Altın Yağmuru', 'İlk Yardım'],
+          note: 'Aşama 4 içinde 8. seviyeye çıkıp Mordekaiser + Karthus ile stabilize ol. Seviye 9da Kral Viego ile zirve yap.',
+          board: { '0,2': 'Yorick', '0,3': 'Mordekaiser', '0,4': 'Aatrox', '0,5': 'Olaf', '1,3': 'Kral Viego', '3,0': 'Gnar', '3,5': 'Kayle', '3,6': 'Karthus' }
+        },
+        {
+          id: 'c2', name: 'K/DA Büyücü Ahri', tier: 'S', style: 'Fast 8',
+          units: ['Ahri', 'Akali', 'Neeko', 'Syndra', 'Seraphine', 'Lillia', 'KaiSa', 'Evelynn'],
+          items: 'Ahri (Mavi, JG, Nashor) • Neeko (Gargoyl, Warmog)',
+          augs: ['K/DA Yıldız Gücü', 'Yüksek Tempo', 'Çifte Eşya'],
+          note: 'Erken K/DA açılışıyla can koru. 4-2de seviye 8 rolleyip Ahri 2★ bul. Akaliyi rakip taşıyıcı tarafına koy.',
+          board: { '0,2': 'Lillia', '0,3': 'Neeko', '0,4': 'Evelynn', '1,5': 'Akali', '3,0': 'Seraphine', '3,1': 'KaiSa', '3,5': 'Syndra', '3,6': 'Ahri' }
+        },
+        {
+          id: 'c3', name: 'Caz & Nişancı Jhin', tier: 'S', style: 'Fast 8',
+          units: ['Jhin', 'Caitlyn', 'Miss Fortune', 'Lucian', 'Bard', 'Twisted Fate', 'Smeech', 'Galio'],
+          items: 'Jhin (IE, LW, DB) • Galio (Gargoyl, Warmog, Vow)',
+          augs: ['Caz Doğaçlaması', 'İmparatorun Tacı', 'Bileşen Büfesi'],
+          note: 'Farklı özellikleri çeşitlendirerek Caz bonusunu büyüt. Jhini arka köşede koru.',
+          board: { '0,3': 'Galio', '1,2': 'Smeech', '3,0': 'Bard', '3,1': 'Twisted Fate', '3,2': 'Caitlyn', '3,4': 'Miss Fortune', '3,5': 'Lucian', '3,6': 'Jhin' }
+        },
+        {
+          id: 'c4', name: 'Dokunağmeler Baron', tier: 'S', style: 'Fast 9',
+          units: ['Baron Nashor', 'Illaoi', 'Thresh', 'Alistar', 'Braum', 'Amumu', 'Vex'],
+          items: 'Baron (BT, Titan, Sterak) • Illaoi (Warmog, DClaw)',
+          augs: ['Altın Yağmuru', 'Prizmatik Görev: Turne', 'Savaş Dersleri'],
+          note: 'Dokunağmeler 4 açıp 60.000 hasar görevini tamamla. Baron 2 takım yeri kaplar.',
+          board: { '0,2': 'Braum', '0,3': 'Illaoi', '0,4': 'Thresh', '0,5': 'Alistar', '1,2': 'Amumu', '1,4': 'Baron Nashor', '3,6': 'Vex' }
+        },
+        {
+          id: 'c5', name: 'Klasik Draven Reroll', tier: 'A', style: 'Standart',
+          units: ['Draven', 'Fiora', 'Galio', 'Garen', 'Camille', 'Samira', 'Katarina', 'Mel'],
+          items: 'Draven (IE, Guinsoo, Runaan) • Galio (Gargoyl, Sunfire)',
+          augs: ['Bileşen Büfesi', 'İkinci Nefes', 'Keskin Nişan'],
+          note: '3 seri galibiyetle Draven kilidini aç ve AD eşyalarını erkenden birleştir.',
+          board: { '0,2': 'Garen', '0,3': 'Galio', '0,4': 'Fiora', '0,5': 'Camille', '1,2': 'Katarina', '3,0': 'Samira', '3,5': 'Mel', '3,6': 'Draven' }
+        },
+        {
+          id: 'c6', name: 'True Damage Qiyana & Zeri', tier: 'A', style: 'Fast 8',
+          units: ['Qiyana', 'Zeri', 'Ekko', 'Senna', 'Kennen', 'Vi', 'Yasuo', 'Jhin'],
+          items: 'Zeri (Guinsoo, IE, LW) • Qiyana (EoN, HoJ, BT)',
+          augs: ['True Damage Parıltısı', 'Işıltılı Kılıç', 'Yüksek Tempo'],
+          note: 'Ekko ve Kennen ile erken ön safı tut. 8. seviyede Zeri + Qiyana ikilisini ekle.',
+          board: { '0,1': 'Vi', '0,2': 'Kennen', '0,3': 'Ekko', '0,4': 'Yasuo', '1,5': 'Qiyana', '3,0': 'Senna', '3,5': 'Jhin', '3,6': 'Zeri' }
+        },
+        {
+          id: 'c7', name: 'Heartsteel Aphelios', tier: 'A', style: 'Fast 8',
+          units: ['Aphelios', 'Vayne', 'Ezreal', 'KSante', 'Sett', 'Yone', 'Kayn', 'Thresh'],
+          items: 'Aphelios (Guinsoo, IE, GS) • KSante (Warmog, Gargoyl)',
+          augs: ['Heartsteel Kasa', 'İkinci Nefes', 'Bileşen Büfesi'],
+          note: 'Heartsteel kasasıyla ekonomi yapıp 4g-5g birimlere geçiş yap.',
+          board: { '0,2': 'Sett', '0,3': 'KSante', '0,4': 'Thresh', '1,2': 'Kayn', '1,4': 'Yone', '3,0': 'Ezreal', '3,5': 'Vayne', '3,6': 'Aphelios' }
+        },
+        {
+          id: 'c8', name: 'Plaj Pop Ashe', tier: 'A', style: 'Fast 8',
+          units: ['Ashe', 'Leona', 'Nilah', 'Rakan', 'Sivir', 'Lux', 'Zoe', 'Nami'],
+          items: 'Ashe (Guinsoo, IE, LW) • Leona (DClaw, Warmog, CG)',
+          augs: ['Plaj Dalgası', 'Keskin Nişan', 'Çifte Eşya'],
+          note: 'Ashe arka köşede güvenli dururken Leona ve Nilah ön hattı tutar.',
+          board: { '0,2': 'Rakan', '0,3': 'Leona', '1,4': 'Nilah', '3,0': 'Nami', '3,1': 'Zoe', '3,2': 'Lux', '3,5': 'Sivir', '3,6': 'Ashe' }
+        },
+        {
+          id: 'c9', name: 'Ionic Spark Malzahar', tier: 'A', style: 'Fast 8',
+          units: ['Malzahar', 'Aurora', 'Rell', 'Viktor', 'Diana', 'Elise', 'Jinx', 'Kassadin'],
+          items: 'Malzahar (Mavi, Morello, DC) • Rell (Spark, Warmog)',
+          augs: ['Ionic Patlama', 'Yüksek Tempo', 'İlk Yardım'],
+          note: 'Erken Elise ve Kassadin ile seri yap. Büyü direnci kırmak için İyon Kıvılcımı şart.',
+          board: { '0,1': 'Elise', '0,2': 'Kassadin', '0,3': 'Rell', '1,4': 'Diana', '3,0': 'Jinx', '3,1': 'Viktor', '3,5': 'Aurora', '3,6': 'Malzahar' }
+        },
+        {
+          id: 'c10', name: 'Rock Frontman Sylas', tier: 'A', style: 'Standart',
+          units: ['Sylas', 'Hecarim', 'Riven', 'Swain', 'Gragas', 'Pantheon', 'Taric', 'Jhin'],
+          items: 'Sylas (BT, Titan, JG) • Swain (Gargoyl, Warmog)',
+          augs: ['Savaş Dersleri', 'İkinci Nefes', 'Karanlık Antlaşma'],
+          note: 'Ön hat ağırlıklı dayanıklı kadro; Sylas yüksek AP hasarıyla çatışmaları kapatır.',
+          board: { '0,1': 'Taric', '0,2': 'Pantheon', '0,3': 'Swain', '0,4': 'Gragas', '0,5': 'Hecarim', '1,2': 'Riven', '1,4': 'Sylas', '3,6': 'Jhin' }
+        },
+        {
+          id: 'c11', name: 'Hiperpop Smolder', tier: 'A', style: 'Fast 9',
+          units: ['Smolder', 'Sona', 'Poppy', 'Zac', 'Blitzcrank', 'Ziggs', 'Lulu', 'Annie'],
+          items: 'Smolder (Shojin, IE, RB) • Zac (Warmog, Gargoyl)',
+          augs: ['Altın Yağmuru', 'Prizmatik Görev: Turne', 'Çifte Eşya'],
+          note: 'Hiperpop 5 ile tüm takıma saldırı hızı ve mana pompala.',
+          board: { '0,2': 'Poppy', '0,3': 'Zac', '0,4': 'Blitzcrank', '3,0': 'Annie', '3,1': 'Lulu', '3,2': 'Ziggs', '3,5': 'Sona', '3,6': 'Smolder' }
+        },
+        {
+          id: 'c12', name: 'Gufeng Xayah & Azir', tier: 'B', style: 'Fast 9',
+          units: ['Xayah', 'Azir', 'Wukong', 'Shen', 'Irelia', 'XinZhao', 'Rakan', 'Ahri'],
+          items: 'Xayah (IE, Guinsoo, GS) • Wukong (Warmog, Steadfast)',
+          augs: ['Altın Yağmuru', 'İmparatorun Tacı', 'Hafif Ekonomi'],
+          note: 'Yüksek altın gerektiren geç oyun kadrosu; Shen ve Wukong ön hattı kilitler.',
+          board: { '0,2': 'XinZhao', '0,3': 'Shen', '0,4': 'Wukong', '1,3': 'Irelia', '1,5': 'Rakan', '3,0': 'Ahri', '3,5': 'Azir', '3,6': 'Xayah' }
+        },
+        {
+          id: 'c13', name: 'Pentakill Olaf Reroll', tier: 'B', style: 'Reroll',
+          units: ['Olaf', 'Kled', 'Gnar', 'Twitch', 'Mordekaiser', 'Kayle', 'Yorick', 'Karthus'],
+          items: 'Olaf (BT, Titan, Sterak) • Kayle (Guinsoo, GS)',
+          augs: ['Pandora Yedekleri', 'Gümüş Bilet', 'Hiper Yenileme+'],
+          note: 'Seviye 5-6da kalıp Olaf 3★ ara, ardından seviye 8de Pentakill tamamla.',
+          board: { '0,1': 'Kled', '0,2': 'Olaf', '0,3': 'Mordekaiser', '0,4': 'Yorick', '3,0': 'Gnar', '3,1': 'Twitch', '3,5': 'Kayle', '3,6': 'Karthus' }
+        },
+        {
+          id: 'c14', name: 'True Damage Yasuo Reroll', tier: 'B', style: 'Reroll',
+          units: ['Yasuo', 'Kennen', 'Vi', 'Senna', 'Ekko', 'Qiyana', 'Zeri', 'Yone'],
+          items: 'Yasuo (BT, Titan, QSS) • Kennen (Sunfire, Bramble)',
+          augs: ['Gümüş Bilet', 'Pandora Yedekleri', 'Hiper Yenileme+'],
+          note: 'Seviye 5te Yasuo 3★ hedefle, QSS ile kitle kontrolünden koru.',
+          board: { '0,1': 'Vi', '0,2': 'Kennen', '0,3': 'Yasuo', '0,4': 'Yone', '1,2': 'Ekko', '1,5': 'Qiyana', '3,0': 'Senna', '3,6': 'Zeri' }
+        },
+        {
+          id: 'c15', name: 'K/DA Evelynn Reroll', tier: 'B', style: 'Reroll',
+          units: ['Evelynn', 'Lillia', 'KaiSa', 'Seraphine', 'Neeko', 'Syndra', 'Ahri', 'Akali'],
+          items: 'Evelynn (HoJ, JG, EoN) • Lillia (Sunfire, Gargoyl)',
+          augs: ['Gümüş Bilet', 'K/DA Yıldız Gücü', 'Pandora Yedekleri'],
+          note: 'Seviye 5te Evelynn + Lillia 3★ yaparak erken ve orta oyunda baskı kur.',
+          board: { '0,2': 'Lillia', '0,3': 'Neeko', '1,1': 'Evelynn', '1,5': 'Akali', '3,0': 'Seraphine', '3,1': 'KaiSa', '3,5': 'Syndra', '3,6': 'Ahri' }
+        }
+      ];
+
+      var ALL_TRAITS = Object.keys(TRAIT_THRESHOLDS);
+
+      /* Uygulama durumu */
+      var state = loadState();
+      var ui = {
+        selectSearch: '',
+        costFilter: 'all',
+        traitFilter: 'all',
+        showSelectedOnly: false,
+        augTierFilter: 'all',
+        compFilter: 'all',
+        openCompDetails: {},
+        selectedHexKey: null,
+        selectedPickerChamp: null,
+        slotA: null,
+        slotB: null,
+        recipeSearch: ''
+      };
+
+      function showToast(msg) {
+        var el = document.getElementById('toast');
+        el.textContent = msg;
+        el.classList.add('show');
+        clearTimeout(showToast._t);
+        showToast._t = setTimeout(function () { el.classList.remove('show'); }, 1800);
+      }
+
+      function updateTotalCount() {
+        var itemTotal = 0;
+        Object.keys(state.compsInv).forEach(function (k) { itemTotal += state.compsInv[k] || 0; });
+        Object.keys(state.itemsInv).forEach(function (k) { itemTotal += state.itemsInv[k] || 0; });
+        var total = state.champs.length + state.augs.length + itemTotal;
+        document.getElementById('totalCount').textContent = String(total);
+      }
+
+      function scoreComps() {
+        return COMPS.map(function (cp) {
+          var ownedCount = 0;
+          cp.units.forEach(function (u) {
+            if (state.champs.indexOf(u) !== -1) ownedCount++;
+          });
+          var augHit = 0;
+          cp.augs.forEach(function (a) {
+            if (state.augs.indexOf(a) !== -1) augHit++;
+          });
+          var raw = (ownedCount / cp.units.length) * 78 + Math.min(22, augHit * 11);
+          var pct = Math.round(raw);
+          if (state.champs.length === 0 && state.augs.length === 0) {
+            pct = cp.tier === 'S' ? 88 : cp.tier === 'A' ? 76 : 64;
+          }
+          return { comp: cp, pct: Math.max(0, Math.min(100, pct)), ownedCount: ownedCount, augHit: augHit };
+        }).sort(function (a, b) {
+          if (b.pct !== a.pct) return b.pct - a.pct;
+          return a.comp.tier.localeCompare(b.comp.tier);
+        });
+      }
+
+      /* RENDER: SEÇ SEKME */
+      function renderCostStrip() {
+        var opts = ['all', '1', '2', '3', '4', '5', '7'];
+        var html = opts.map(function (o) {
+          var lbl = o === 'all' ? 'Tümü' : o + 'g';
+          var cls = 'chip' + (o === '7' ? ' chip-prism' : '') + (ui.costFilter === o ? ' active' : '');
+          return '<button type="button" class="' + cls + '" data-cost="' + o + '">' + lbl + '</button>';
+        }).join('');
+        html += '<button type="button" class="chip' + (ui.showSelectedOnly ? ' active' : '') + '" data-selonly="1">Seçilileri Göster</button>';
+        document.getElementById('costStrip').innerHTML = html;
+      }
+
+      function renderTraitStrip() {
+        var list = ['all'].concat(ALL_TRAITS);
+        document.getElementById('traitStrip').innerHTML = list.map(function (tr) {
+          var lbl = tr === 'all' ? 'Tümü' : tr;
+          var cls = 'chip' + (ui.traitFilter === tr ? ' active' : '');
+          return '<button type="button" class="' + cls + '" data-trait="' + escapeHtml(tr) + '">' + escapeHtml(lbl) + '</button>';
+        }).join('');
+      }
+
+      function renderChampGrid() {
+        var q = ui.selectSearch.trim().toLowerCase();
+        var filtered = CHAMPIONS.filter(function (ch) {
+          if (ui.costFilter !== 'all' && String(ch.c) !== ui.costFilter) return false;
+          if (ui.traitFilter !== 'all' && ch.t.indexOf(ui.traitFilter) === -1) return false;
+          if (ui.showSelectedOnly && state.champs.indexOf(ch.n) === -1) return false;
+          if (q && ch.n.toLowerCase().indexOf(q) === -1 && ch.t.join(' ').toLowerCase().indexOf(q) === -1) return false;
+          return true;
+        });
+
+        var grid = document.getElementById('champGrid');
+        if (!filtered.length) {
+          grid.innerHTML = '<div class="empty-state" style="grid-column:1 / -1;">Eşleşen şampiyon bulunamadı.</div>';
+          return;
+        }
+
+        grid.innerHTML = filtered.map(function (ch) {
+          var isSel = state.champs.indexOf(ch.n) !== -1;
+          var cls = 'champ-card cost-' + ch.c + (isSel ? ' selected' : '');
+          var unlockHtml = ch.u
+            ? '<div class="unlock-badge">🔓 ' + escapeHtml(ch.u) + '</div>'
+            : '';
+          return (
+            '<button type="button" class="' + cls + '" data-champ="' + escapeHtml(ch.n) + '">' +
+              '<div class="card-top-row">' +
+                '<span class="cost-badge">' + ch.c + 'g</span>' +
+                (isSel ? '<span class="check-badge">✓</span>' : '') +
+              '</div>' +
+              '<div class="champ-name">' + escapeHtml(ch.n) + '</div>' +
+              '<div class="trait-line">' + escapeHtml(ch.t.join(' • ')) + '</div>' +
+              unlockHtml +
+            '</button>'
+          );
+        }).join('');
+      }
+
+      function renderAugTab() {
+        var tiers = ['all', 'Gümüş', 'Altın', 'Prizmatik', 'Seçili'];
+        document.getElementById('augTierStrip').innerHTML = tiers.map(function (t) {
+          var lbl = t === 'all' ? 'Tümü' : t;
+          var cls = 'chip' + (t === 'Prizmatik' ? ' chip-prism' : '') + (ui.augTierFilter === t ? ' active' : '');
+          return '<button type="button" class="' + cls + '" data-augtier="' + escapeHtml(t) + '">' + escapeHtml(lbl) + '</button>';
+        }).join('');
+
+        var q = ui.selectSearch.trim().toLowerCase();
+        var list = AUGMENTS.filter(function (a) {
+          if (ui.augTierFilter === 'Seçili' && state.augs.indexOf(a.n) === -1) return false;
+          if (ui.augTierFilter !== 'all' && ui.augTierFilter !== 'Seçili' && a.t !== ui.augTierFilter) return false;
+          if (q && a.n.toLowerCase().indexOf(q) === -1 && a.d.toLowerCase().indexOf(q) === -1) return false;
+          return true;
+        });
+
+        var container = document.getElementById('augList');
+        if (!list.length) {
+          container.innerHTML = '<div class="empty-state">Eşleşen eklenti bulunamadı.</div>';
+          return;
+        }
+        container.innerHTML = list.map(function (a) {
+          var isSel = state.augs.indexOf(a.n) !== -1;
+          var tCls = a.t === 'Gümüş' ? 'tier-silver' : a.t === 'Altın' ? 'tier-gold' : 'tier-prism';
+          return (
+            '<button type="button" class="aug-card' + (isSel ? ' selected' : '') + '" data-aug="' + escapeHtml(a.n) + '">' +
+              '<div class="aug-head">' +
+                '<span class="aug-name">' + escapeHtml(a.n) + '</span>' +
+                '<span class="tier-pill ' + tCls + '">' + escapeHtml(a.t) + '</span>' +
+              '</div>' +
+              '<div class="aug-desc">' + escapeHtml(a.d) + '</div>' +
+            '</button>'
+          );
+        }).join('');
+      }
+
+      function renderInvItems() {
+        var q = ui.selectSearch.trim().toLowerCase();
+        var compsFiltered = COMPONENTS.filter(function (c) {
+          return !q || c.n.toLowerCase().indexOf(q) !== -1 || c.s.toLowerCase().indexOf(q) !== -1;
+        });
+        document.getElementById('invCompGrid').innerHTML = compsFiltered.map(function (c) {
+          var qty = state.compsInv[c.id] || 0;
+          return (
+            '<div class="item-card' + (qty > 0 ? ' selected' : '') + '">' +
+              '<div class="item-head">' +
+                '<span class="item-icon">' + c.i + '</span>' +
+                '<span class="item-name">' + escapeHtml(c.n) + '</span>' +
+              '</div>' +
+              '<div class="qty-row">' +
+                '<button type="button" class="qty-btn" data-invcomp="' + c.id + '" data-delta="-1">−</button>' +
+                '<span class="qty-val">' + qty + '</span>' +
+                '<button type="button" class="qty-btn" data-invcomp="' + c.id + '" data-delta="1">+</button>' +
+              '</div>' +
+            '</div>'
+          );
+        }).join('');
+
+        var itemsFiltered = ITEMS.filter(function (it) {
+          return !q || it.n.toLowerCase().indexOf(q) !== -1 || it.d.toLowerCase().indexOf(q) !== -1;
+        });
+        document.getElementById('invItemGrid').innerHTML = itemsFiltered.map(function (it) {
+          var qty = state.itemsInv[it.id] || 0;
+          return (
+            '<div class="item-card' + (qty > 0 ? ' selected' : '') + '">' +
+              '<div class="item-head">' +
+                '<span class="item-icon">' + it.i + '</span>' +
+                '<span class="item-name">' + escapeHtml(it.n) + '</span>' +
+              '</div>' +
+              '<div class="item-sub">' + escapeHtml(it.d) + '</div>' +
+              '<div class="qty-row">' +
+                '<button type="button" class="qty-btn" data-invitem="' + it.id + '" data-delta="-1">−</button>' +
+                '<span class="qty-val">' + qty + '</span>' +
+                '<button type="button" class="qty-btn" data-invitem="' + it.id + '" data-delta="1">+</button>' +
+              '</div>' +
+            '</div>'
+          );
+        }).join('');
+      }
+
+      /* RENDER: KOMPLAR SEKME */
+      function renderComps() {
+        var filters = ['all', 'S', 'A', 'B', 'best'];
+        document.getElementById('compFilterStrip').innerHTML = filters.map(function (f) {
+          var lbl = f === 'all' ? 'Tümü' : f === 'best' ? 'En Uyumlu' : f + ' Tier';
+          return '<button type="button" class="chip' + (ui.compFilter === f ? ' active' : '') + '" data-compfilter="' + f + '">' + lbl + '</button>';
+        }).join('');
+
+        var scored = scoreComps();
+        if (ui.compFilter === 'S' || ui.compFilter === 'A' || ui.compFilter === 'B') {
+          scored = scored.filter(function (x) { return x.comp.tier === ui.compFilter; });
+        } else if (ui.compFilter === 'best') {
+          scored = scored.slice(0, 5);
+        }
+
+        document.getElementById('compList').innerHTML = scored.map(function (entry) {
+          var cp = entry.comp;
+          var isOpen = !!ui.openCompDetails[cp.id];
+          var unitHtml = cp.units.map(function (u) {
+            var owned = state.champs.indexOf(u) !== -1;
+            return '<span class="unit-pill' + (owned ? ' owned' : '') + '">' + escapeHtml(u) + '</span>';
+          }).join('');
+          return (
+            '<div class="comp-card">' +
+              '<div class="comp-top">' +
+                '<div class="comp-title-group">' +
+                  '<div style="display:flex;align-items:center;gap:6px;">' +
+                    '<span class="tier-pill tier-' + cp.tier + '">' + cp.tier + ' Tier</span>' +
+                    '<span class="comp-style">' + escapeHtml(cp.style) + '</span>' +
+                  '</div>' +
+                  '<div class="comp-name">' + escapeHtml(cp.name) + '</div>' +
+                '</div>' +
+                '<span class="match-score">%' + entry.pct + '</span>' +
+              '</div>' +
+              '<div class="progress-track"><div class="progress-fill" style="width:' + entry.pct + '%;"></div></div>' +
+              '<div class="unit-chip-wrap">' + unitHtml + '</div>' +
+              '<div class="comp-meta"><strong>Eşyalar:</strong> ' + escapeHtml(cp.items) + '</div>' +
+              '<div class="comp-meta"><strong>Eklenti:</strong> ' + escapeHtml(cp.augs.join(' • ')) + '</div>' +
+              '<div class="btn-row">' +
+                '<button type="button" class="action-btn primary" data-loadcomp="' + cp.id + '">Tahtaya Yükle</button>' +
+                '<button type="button" class="action-btn" data-detailcomp="' + cp.id + '">' + (isOpen ? 'Gizle' : 'Detay') + '</button>' +
+              '</div>' +
+              '<div class="comp-detail' + (isOpen ? ' open' : '') + '">' +
+                '<strong>Oyun İpucu &amp; Pivot:</strong> ' + escapeHtml(cp.note) +
+              '</div>' +
+            '</div>'
+          );
+        }).join('');
+      }
+
+      /* RENDER: TAHTA SEKME */
+      function renderBoard() {
+        var uniqueNames = {};
+        var dupCount = 0;
+        Object.keys(state.board).forEach(function (k) {
+          var n = state.board[k];
+          if (uniqueNames[n]) dupCount++;
+          uniqueNames[n] = true;
+        });
+
+        var traitCounts = {};
+        Object.keys(uniqueNames).forEach(function (name) {
+          var ch = CHAMP_MAP[name];
+          if (!ch) return;
+          ch.t.forEach(function (tr) {
+            traitCounts[tr] = (traitCounts[tr] || 0) + 1;
+          });
+        });
+
+        var synEntries = Object.keys(traitCounts).map(function (t) {
+          return { name: t, count: traitCounts[t], th: TRAIT_THRESHOLDS[t] || [2, 4] };
+        }).sort(function (a, b) { return b.count - a.count; });
+
+        var synHtml = synEntries.length ? synEntries.map(function (s) {
+          var cls = 'syn-chip';
+          if (s.count >= s.th[s.th.length - 1] && s.th.length >= 3) cls += ' tier-gold-s';
+          else if (s.count >= s.th[1]) cls += ' tier-silver-s';
+          else if (s.count >= s.th[0]) cls += ' tier-bronze';
+          return '<span class="' + cls + '">' + escapeHtml(s.name) + ' ' + s.count + '/' + s.th[0] + '</span>';
+        }).join('') : '<span style="font-size:12px;color:#94a3b8;">Tahtada henüz şampiyon yok.</span>';
+        document.getElementById('synergyStrip').innerHTML = synHtml;
+
+        var rowsHtml = '';
+        for (var r = 0; r < 4; r++) {
+          rowsHtml += '<div class="hex-row' + (r % 2 === 1 ? ' odd' : '') + '">';
+          for (var c = 0; c < 7; c++) {
+            var key = r + ',' + c;
+            var uName = state.board[key] || '';
+            var ch = uName ? CHAMP_MAP[uName] : null;
+            var cls = 'hex-cell' + (r < 2 ? ' front-row' : '');
+            if (ui.selectedHexKey === key) cls += ' selected-cell';
+            else if (ch) cls += ' occupied occ-' + ch.c;
+            rowsHtml +=
+              '<button type="button" class="' + cls + '" data-hex="' + key + '">' +
+                (ch ? '<span class="hex-name">' + escapeHtml(ch.n) + '</span>' : '') +
+              '</button>';
+          }
+          rowsHtml += '</div>';
+        }
+        document.getElementById('hexGrid').innerHTML = rowsHtml;
+
+        var pickerList = state.champs.slice();
+        if (!pickerList.length) {
+          pickerList = CHAMPIONS.slice(0, 12).map(function (x) { return x.n; });
+        }
+        document.getElementById('boardPickerStrip').innerHTML = pickerList.map(function (n) {
+          var cls = 'chip' + (ui.selectedPickerChamp === n ? ' active' : '');
+          return '<button type="button" class="' + cls + '" data-pick="' + escapeHtml(n) + '">' + escapeHtml(n) + '</button>';
+        }).join('');
+
+        // Dizilim prensibi uyarıları
+        var frontTanks = 0;
+        var backCarries = 0;
+        var cornerDanger = 0;
+        Object.keys(state.board).forEach(function (k) {
+          var row = Number(k.split(',')[0]);
+          var col = Number(k.split(',')[1]);
+          var ch = CHAMP_MAP[state.board[k]];
+          if (!ch) return;
+          if (row <= 1 && ch.r === 'front') frontTanks++;
+          if (row === 3 && ch.r === 'back') backCarries++;
+          if (row <= 1 && ch.r === 'back') cornerDanger++;
+          if (row === 3 && (col === 0 || col === 6) && ch.r === 'back') { /* köşe iyi */ }
+        });
+
+        var tips = [];
+        if (dupCount > 0) tips.push('• Çift kopya uyarısı: Aynı şampiyondan ' + dupCount + ' kopya fazla; sinerjiye sadece 1 kez sayılır.');
+        if (Object.keys(state.board).length > 0 && frontTanks < 2) tips.push('• Ön saf zayıf: En az 2 tank/savaşçı birimi ilk 2 sıraya yerleştir.');
+        if (cornerDanger > 0) tips.push('• ' + cornerDanger + ' uzak menzilli taşıyıcı ön safta duruyor; arka sıraya (4. satır) çek.');
+        if (backCarries > 0 && cornerDanger === 0 && frontTanks >= 2) tips.push('• Dizilim dengeli: Ön saf tankları güçlü, taşıyıcılar güvenli arka hatta.');
+        if (!tips.length) tips.push('• Birim ekleyip "Seçilileri Diz" veya "En İyi Kompu Yükle" düğmesini kullan.');
+        document.getElementById('boardTips').innerHTML = tips.join('<br />');
+      }
+
+      /* RENDER: EŞYA SEKME */
+      function renderItemLab() {
+        var sa = document.getElementById('slotA');
+        var sb = document.getElementById('slotB');
+        sa.textContent = ui.slotA ? COMP_MAP[ui.slotA].i + ' ' + COMP_MAP[ui.slotA].s : 'Bileşen 1';
+        sb.textContent = ui.slotB ? COMP_MAP[ui.slotB].i + ' ' + COMP_MAP[ui.slotB].s : 'Bileşen 2';
+        sa.classList.toggle('filled', !!ui.slotA);
+        sb.classList.toggle('filled', !!ui.slotB);
+
+        document.getElementById('combinerButtons').innerHTML = COMPONENTS.map(function (c) {
+          var active = ui.slotA === c.id || ui.slotB === c.id;
+          return (
+            '<button type="button" class="comp-pick-btn' + (active ? ' active' : '') + '" data-comb="' + c.id + '">' +
+              '<span style="font-size:18px;">' + c.i + '</span>' +
+              '<span>' + escapeHtml(c.s) + '</span>' +
+            '</button>'
+          );
+        }).join('');
+
+        var res = document.getElementById('combinerResult');
+        if (ui.slotA && ui.slotB) {
+          var key = [ui.slotA, ui.slotB].sort().join('|');
+          var it = RECIPE_MAP[key];
+          if (it) {
+            res.innerHTML =
+              '<div style="display:flex;align-items:center;gap:8px;">' +
+                '<span class="item-icon" style="font-size:20px;width:36px;height:36px;">' + it.i + '</span>' +
+                '<div>' +
+                  '<div style="font-size:15px;font-weight:900;color:#fcd34d;">' + escapeHtml(it.n) + '</div>' +
+                  '<div style="font-size:11.5px;color:#94a3b8;">' + escapeHtml(COMP_MAP[ui.slotA].s + ' + ' + COMP_MAP[ui.slotB].s) + '</div>' +
+                '</div>' +
+              '</div>' +
+              '<div style="font-size:12.5px;color:#e2e8f0;">' + escapeHtml(it.d) + '</div>' +
+              '<div style="font-size:11.5px;color:#86efac;"><strong>İyi gider:</strong> ' + escapeHtml(it.w) + '</div>' +
+              '<button type="button" class="action-btn primary" data-addcraft="' + it.id + '">Envanterime Ekle</button>';
+          }
+        } else {
+          res.innerHTML = '<span style="font-size:12.5px;color:#94a3b8;">Oluşan eşyayı görmek için yukarıdan 2 bileşene dokun.</span>';
+        }
+
+        var q = ui.recipeSearch.trim().toLowerCase();
+        var rlist = ITEMS.filter(function (it) {
+          return !q || it.n.toLowerCase().indexOf(q) !== -1 || it.d.toLowerCase().indexOf(q) !== -1 || it.w.toLowerCase().indexOf(q) !== -1;
+        });
+        document.getElementById('recipeGrid').innerHTML = rlist.map(function (it) {
+          var c1 = COMP_MAP[it.r[0]];
+          var c2 = COMP_MAP[it.r[1]];
+          return (
+            '<div class="item-card">' +
+              '<div class="item-head">' +
+                '<span class="item-icon">' + it.i + '</span>' +
+                '<span class="item-name">' + escapeHtml(it.n) + '</span>' +
+              '</div>' +
+              '<div class="item-sub">' + c1.i + ' ' + escapeHtml(c1.s) + ' + ' + c2.i + ' ' + escapeHtml(c2.s) + '</div>' +
+              '<div class="item-sub">' + escapeHtml(it.d) + '</div>' +
+            '</div>'
+          );
+        }).join('');
+      }
+
+      function renderAll() {
+        updateTotalCount();
+        renderCostStrip();
+        renderTraitStrip();
+        renderChampGrid();
+        renderAugTab();
+        renderInvItems();
+        renderComps();
+        renderBoard();
+        renderItemLab();
+      }
+
+      function switchTab(tab) {
+        state.activeTab = tab;
+        saveState();
+        document.querySelectorAll('.nav-btn').forEach(function (b) {
+          b.classList.toggle('active', b.dataset.tab === tab);
+        });
+        document.querySelectorAll('.tab-panel').forEach(function (p) {
+          p.classList.toggle('active', p.id === 'panel-' + tab);
+        });
+        document.getElementById('mainContent').scrollTop = 0;
+        if (tab === 'comps') renderComps();
+        if (tab === 'board') renderBoard();
+        if (tab === 'items') renderItemLab();
+      }
+
+      function switchSubTab(sub) {
+        state.activeSub = sub;
+        saveState();
+        document.querySelectorAll('.seg-btn').forEach(function (b) {
+          b.classList.toggle('active', b.dataset.subtab === sub);
+        });
+        document.getElementById('subpanel-champs').style.display = sub === 'champs' ? 'block' : 'none';
+        document.getElementById('subpanel-augs').style.display = sub === 'augs' ? 'block' : 'none';
+        document.getElementById('subpanel-items').style.display = sub === 'items' ? 'block' : 'none';
+      }
+
+      /* Olay Dinleyicileri */
+      document.querySelector('.bottom-nav').addEventListener('click', function (e) {
+        var btn = e.target.closest('.nav-btn');
+        if (btn) switchTab(btn.dataset.tab);
+      });
+
+      document.querySelector('.seg-bar').addEventListener('click', function (e) {
+        var btn = e.target.closest('.seg-btn');
+        if (btn) switchSubTab(btn.dataset.subtab);
+      });
+
+      var selectSearch = document.getElementById('selectSearch');
+      var selectSearchClear = document.getElementById('selectSearchClear');
+      selectSearch.addEventListener('input', function () {
+        ui.selectSearch = selectSearch.value;
+        selectSearchClear.classList.toggle('visible', ui.selectSearch.length > 0);
+        renderChampGrid();
+        renderAugTab();
+        renderInvItems();
+      });
+      selectSearchClear.addEventListener('click', function () {
+        selectSearch.value = '';
+        ui.selectSearch = '';
+        selectSearchClear.classList.remove('visible');
+        renderChampGrid();
+        renderAugTab();
+        renderInvItems();
+      });
+
+      var recipeSearch = document.getElementById('recipeSearch');
+      var recipeSearchClear = document.getElementById('recipeSearchClear');
+      recipeSearch.addEventListener('input', function () {
+        ui.recipeSearch = recipeSearch.value;
+        recipeSearchClear.classList.toggle('visible', ui.recipeSearch.length > 0);
+        renderItemLab();
+      });
+      recipeSearchClear.addEventListener('click', function () {
+        recipeSearch.value = '';
+        ui.recipeSearch = '';
+        recipeSearchClear.classList.remove('visible');
+        renderItemLab();
+      });
+
+      document.getElementById('panel-select').addEventListener('click', function (e) {
+        var cBtn = e.target.closest('[data-cost]');
+        if (cBtn) { ui.costFilter = cBtn.dataset.cost; renderCostStrip(); renderChampGrid(); return; }
+
+        var soBtn = e.target.closest('[data-selonly]');
+        if (soBtn) { ui.showSelectedOnly = !ui.showSelectedOnly; renderCostStrip(); renderChampGrid(); return; }
+
+        var tBtn = e.target.closest('[data-trait]');
+        if (tBtn) { ui.traitFilter = tBtn.dataset.trait; renderTraitStrip(); renderChampGrid(); return; }
+
+        var chCard = e.target.closest('[data-champ]');
+        if (chCard) {
+          var name = chCard.dataset.champ;
+          var idx = state.champs.indexOf(name);
+          if (idx === -1) state.champs.push(name);
+          else state.champs.splice(idx, 1);
+          saveState();
+          updateTotalCount();
+          renderChampGrid();
+          return;
+        }
+
+        var atBtn = e.target.closest('[data-augtier]');
+        if (atBtn) { ui.augTierFilter = atBtn.dataset.augtier; renderAugTab(); return; }
+
+        var augCard = e.target.closest('[data-aug]');
+        if (augCard) {
+          var an = augCard.dataset.aug;
+          var ai = state.augs.indexOf(an);
+          if (ai === -1) state.augs.push(an);
+          else state.augs.splice(ai, 1);
+          saveState();
+          updateTotalCount();
+          renderAugTab();
+          return;
+        }
+
+        var icBtn = e.target.closest('[data-invcomp]');
+        if (icBtn) {
+          var cid = icBtn.dataset.invcomp;
+          var d = Number(icBtn.dataset.delta);
+          state.compsInv[cid] = Math.max(0, (state.compsInv[cid] || 0) + d);
+          saveState(); updateTotalCount(); renderInvItems(); return;
+        }
+
+        var iiBtn = e.target.closest('[data-invitem]');
+        if (iiBtn) {
+          var iid = iiBtn.dataset.invitem;
+          var di = Number(iiBtn.dataset.delta);
+          state.itemsInv[iid] = Math.max(0, (state.itemsInv[iid] || 0) + di);
+          saveState(); updateTotalCount(); renderInvItems();
+        }
+      });
+
+      document.getElementById('panel-comps').addEventListener('click', function (e) {
+        var fBtn = e.target.closest('[data-compfilter]');
+        if (fBtn) { ui.compFilter = fBtn.dataset.compfilter; renderComps(); return; }
+
+        var dBtn = e.target.closest('[data-detailcomp]');
+        if (dBtn) {
+          var id = dBtn.dataset.detailcomp;
+          ui.openCompDetails[id] = !ui.openCompDetails[id];
+          renderComps();
+          return;
+        }
+
+        var lBtn = e.target.closest('[data-loadcomp]');
+        if (lBtn) {
+          var found = COMPS.find(function (x) { return x.id === lBtn.dataset.loadcomp; });
+          if (found) {
+            state.board = Object.assign({}, found.board);
+            saveState();
+            switchTab('board');
+            showToast(found.name + ' tahtaya yüklendi');
+          }
+        }
+      });
+
+      document.getElementById('panel-board').addEventListener('click', function (e) {
+        var pBtn = e.target.closest('[data-pick]');
+        if (pBtn) {
+          var pn = pBtn.dataset.pick;
+          ui.selectedPickerChamp = ui.selectedPickerChamp === pn ? null : pn;
+          ui.selectedHexKey = null;
+          renderBoard();
+          return;
+        }
+
+        var hBtn = e.target.closest('[data-hex]');
+        if (hBtn) {
+          var hk = hBtn.dataset.hex;
+          if (ui.selectedPickerChamp) {
+            state.board[hk] = ui.selectedPickerChamp;
+            ui.selectedPickerChamp = null;
+            saveState(); renderBoard(); return;
+          }
+          if (ui.selectedHexKey === hk) {
+            delete state.board[hk];
+            ui.selectedHexKey = null;
+            saveState(); renderBoard(); return;
+          }
+          if (ui.selectedHexKey) {
+            var tmp = state.board[hk];
+            if (state.board[ui.selectedHexKey]) state.board[hk] = state.board[ui.selectedHexKey];
+            else delete state.board[hk];
+            if (tmp) state.board[ui.selectedHexKey] = tmp;
+            else delete state.board[ui.selectedHexKey];
+            ui.selectedHexKey = null;
+            saveState(); renderBoard(); return;
+          }
+          if (state.board[hk]) {
+            ui.selectedHexKey = hk;
+            renderBoard();
+          }
+        }
+      });
+
+      document.getElementById('btnAutoPlace').addEventListener('click', function () {
+        if (!state.champs.length) { showToast('Önce Seç sekmesinden şampiyon seç.'); return; }
+        state.board = {};
+        var fIdx = 0, bIdx = 0;
+        var frontSlots = ['0,2', '0,3', '0,4', '0,1', '0,5', '1,2', '1,4'];
+        var backSlots = ['3,6', '3,0', '3,5', '3,1', '3,2', '3,4', '2,3'];
+        state.champs.slice(0, 9).forEach(function (n) {
+          var ch = CHAMP_MAP[n];
+          if (ch && ch.r === 'front' && fIdx < frontSlots.length) state.board[frontSlots[fIdx++]] = n;
+          else if (bIdx < backSlots.length) state.board[backSlots[bIdx++]] = n;
+        });
+        saveState(); renderBoard(); showToast('Seçili şampiyonlar dizildi.');
+      });
+
+      document.getElementById('btnLoadBestComp').addEventListener('click', function () {
+        var best = scoreComps()[0];
+        if (best) {
+          state.board = Object.assign({}, best.comp.board);
+          saveState(); renderBoard(); showToast(best.comp.name + ' yüklendi.');
+        }
+      });
+
+      document.getElementById('btnClearBoard').addEventListener('click', function () {
+        state.board = {};
+        ui.selectedHexKey = null;
+        saveState(); renderBoard();
+      });
+
+      document.getElementById('panel-items').addEventListener('click', function (e) {
+        var cBtn = e.target.closest('[data-comb]');
+        if (cBtn) {
+          var cid = cBtn.dataset.comb;
+          if (!ui.slotA) ui.slotA = cid;
+          else if (!ui.slotB) ui.slotB = cid;
+          else { ui.slotA = cid; ui.slotB = null; }
+          renderItemLab();
+          return;
+        }
+        var addBtn = e.target.closest('[data-addcraft]');
+        if (addBtn) {
+          var iid = addBtn.dataset.addcraft;
+          state.itemsInv[iid] = (state.itemsInv[iid] || 0) + 1;
+          saveState(); updateTotalCount(); renderInvItems();
+          showToast(ITEM_MAP[iid].n + ' envantere eklendi');
+        }
+      });
+
+      document.getElementById('slotA').addEventListener('click', function () { ui.slotA = null; renderItemLab(); });
+      document.getElementById('slotB').addEventListener('click', function () { ui.slotB = null; renderItemLab(); });
+
+      document.getElementById('btnResetAll').addEventListener('click', function () {
+        state.champs = [];
+        state.augs = [];
+        state.compsInv = {};
+        state.itemsInv = {};
+        state.board = {};
+        ui.selectedHexKey = null;
+        ui.selectedPickerChamp = null;
+        saveState(); renderAll(); showToast('Tüm seçimler temizlendi.');
+      });
+
+      /* Modal */
+      var appModal = document.getElementById('appModal');
+      document.getElementById('btnAppModal').addEventListener('click', function () {
+        var img = document.getElementById('modalIconImg');
+        if (window.__TFT_ICON_URL__) img.src = window.__TFT_ICON_URL__;
+        var isStandalone = window.navigator.standalone === true || window.matchMedia('(display-mode: standalone)').matches;
+        var badge = document.getElementById('standaloneStatus');
+        badge.textContent = isStandalone ? 'Tam ekran aktif' : 'Safari tarayıcıda';
+        badge.className = 'status-badge' + (isStandalone ? '' : ' browser');
+        appModal.classList.add('open');
+      });
+      document.getElementById('btnCloseModal').addEventListener('click', function () {
+        appModal.classList.remove('open');
+      });
+      appModal.addEventListener('click', function (e) {
+        if (e.target === appModal) appModal.classList.remove('open');
+      });
+      document.getElementById('btnDownloadIcon').addEventListener('click', function () {
+        if (!window.__TFT_ICON_URL__) return;
+        var a = document.createElement('a');
+        a.href = window.__TFT_ICON_URL__;
+        a.download = 'apple-touch-icon.png';
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+      });
+
+      /* İlk yükleme */
+      switchTab(state.activeTab || 'select');
+      switchSubTab(state.activeSub || 'champs');
+      renderAll();
+    })();
+  </script>
+</body>
+</html>
